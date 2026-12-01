@@ -1,0 +1,34 @@
+name = "tmovies"
+main = "cloudflare/worker.ts"
+compatibility_date = "2025-03-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = true
+
+[vars]
+APP_URL = "https://tmovies.online"
+CANONICAL_HOST = "tmovies.online"
+
+# Bind Cloudflare D1 Database (create with: npx wrangler d1 create tmovies-db)
+[[d1_databases]]
+binding = "DB"
+database_name = "tmovies-db"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+# Bind Cloudflare KV Namespace for TMDB response caching (create with: npx wrangler kv namespace create TMDB_CACHE)
+[[kv_namespaces]]
+binding = "TMDB_CACHE"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+# Durable Object for real-time Watch Party WebSocket synchronization
+[[durable_objects.bindings]]
+name = "WATCH_PARTY"
+class_name = "WatchPartyRoom"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["WatchPartyRoom"]

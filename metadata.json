@@ -1,0 +1,8 @@
+{
+  "name": "TMOVIES",
+  "description": "TMOVIES (tmovies.online) is a modern movie, TV series, and anime streaming discovery platform with detailed metadata, episodes, watchlists, synchronized watch parties, and a modular video player.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,7 @@
+1
+00:00:00,500 --> 00:00:04,500
+[TMOVIES Test Stream — Prilagodljiva HLS / MP4 reprodukcija aktivna]
+
+2
+00:00:04,800 --> 00:00:09,500
+Titlovi, odabir kvalitete, brzina i Watch Party sinkronizacija su aktivni.
